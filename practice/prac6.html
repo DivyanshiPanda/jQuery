@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #fce4ec;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            width: 380px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ad1457;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #e84372;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #c2185b;
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Student Registration</h1>
+        <p style="text-align:center;">Enter your details to register.</p>
+
+        <form id="registerForm">
+
+            <label>Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label>Email</label>
+            <input type="text" id="email" placeholder="Enter your email">
+
+            <label>Mobile Number</label>
+            <input type="text" id="mobile" placeholder="Enter 10-digit mobile number">
+
+            <button type="submit">Register Now</button>
+
+        </form>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#registerForm").submit(function(event) {
+
+                event.preventDefault();
+
+                var name = $("#name").val().trim();
+                var email = $("#email").val().trim();
+                var mobile = $("#mobile").val().trim();
+
+                if (name === "" || email === "" || mobile === "") {
+                    $("#message").css("color", "red").text("All fields are required.");
+                }
+                else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    $("#message").css("color", "red").text("Enter a valid email.");
+                }
+                else if (!/^[0-9]{10}$/.test(mobile)) {
+                    $("#message").css("color", "red").text("Enter a valid 10-digit mobile number.");
+                }
+                else {
+                    $("#message").css("color", "green").text("Registration Successful!");
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

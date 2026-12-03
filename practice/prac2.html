@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Gallery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #fff3e0;
+            margin: 0;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 850px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #ef6c00;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #bf360c;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        img {
+            width: 220px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px #0003;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Beautiful Image Gallery</h1>
+        <p>Explore images using jQuery effects.</p>
+
+        <button id="fade">Fade Effect</button>
+        <button id="slide">Slide Effect</button>
+
+        <div class="gallery" id="gallery">
+            <img src="https://picsum.photos/id/101/400/300">
+            <img src="https://picsum.photos/id/102/400/300">
+            <img src="https://picsum.photos/id/103/400/300">
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#fade").click(function() {
+                $("#gallery").fadeToggle(1000);
+            });
+
+            $("#slide").click(function() {
+                $("#gallery").slideToggle(1000);
+            });
+
+        });
+    </script>
+
+</body>
+</html>

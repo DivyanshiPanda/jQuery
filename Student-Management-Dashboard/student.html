@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Student Dashboard</h1>
+        <p>Add and manage student records.</p>
+
+        <div class="form-box">
+            <h2>Register Student</h2>
+
+            <form id="studentForm">
+                <input type="text" id="studentName" placeholder="Enter student name">
+
+                <input type="email" id="studentEmail" placeholder="Enter email address">
+
+                <button type="submit">Add Student</button>
+            </form>
+
+            <p id="message"></p>
+        </div>
+
+        <div class="list-box">
+            <h2>Student List (<span id="count">0</span>)</h2>
+
+            <button id="toggleBtn">Hide Students</button>
+
+            <div id="studentList">
+                <p id="emptyMessage">No students added yet.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

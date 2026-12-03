@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Change Heading Colour</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #e8eaf6;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px #0002;
+            width: 350px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            background: #536dfe;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #3949ab;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>jQuery Event Handling</h2>
+        <h1 id="heading">Welcome to jQuery!</h1>
+        <p>Click the button to change the heading colour.</p>
+        <button id="btn">Change Colour</button>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#btn").click(function() {
+                $("#heading").css("color", "#536dfe");
+            });
+
+        });
+    </script>
+
+</body>
+</html>

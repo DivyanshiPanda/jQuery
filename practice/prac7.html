@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Listing</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #e8f5e9;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #2e7d32;
+        }
+
+        button {
+            background: #388e3c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 15px;
+        }
+
+        .product {
+            display: inline-block;
+            width: 200px;
+            background: #f1f8e9;
+            border: 1px solid #c5e1a5;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 12px;
+            vertical-align: top;
+        }
+
+        .product img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+        }
+
+        .price {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Product Listing</h1>
+    <p>Products loaded dynamically using AJAX</p>
+
+    <button id="load">Load Products</button>
+
+    <div id="products"></div>
+
+</div>
+
+<script>
+$(document).ready(function() {
+
+    $("#load").click(function() {
+
+        $("#products").html("<p>Loading products...</p>");
+
+        $.ajax({
+            url: "https://fakestoreapi.com/products?limit=5",
+            method: "GET",
+            dataType: "json",
+
+            success: function(data) {
+
+                $("#products").empty();
+
+                data.forEach(function(item) {
+
+                    $("#products").append(`
+                        <div class="product">
+                            <img src="${item.image}">
+                            <h3>${item.title}</h3>
+                            <p class="price">$${item.price}</p>
+                            <p>${item.category}</p>
+                        </div>
+                    `);
+
+                });
+            },
+
+            error: function() {
+                $("#products").html("Unable to load products.");
+            }
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>

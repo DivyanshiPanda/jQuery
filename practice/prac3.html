@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My To-Do List</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #e8f5e9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            width: 400px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2e7d32;
+        }
+
+        input {
+            padding: 12px;
+            width: 65%;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #43a047;
+            color: white;
+            cursor: pointer;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            background: #f1f8f5;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete {
+            background: #e53935;
+        }
+
+        .delete:hover {
+            background: #b71c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>My To-Do List</h1>
+        <p>Organize your daily tasks!</p>
+
+        <input type="text" id="task" placeholder="Enter a task">
+        <button id="add">Add</button>
+
+        <ul id="list"></ul>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#add").click(function() {
+
+                var task = $("#task").val().trim();
+
+                if (task !== "") {
+                    var li = $("<li>").text(task);
+                    var btn = $("<button>").text("Delete").addClass("delete");
+
+                    li.append(btn);
+                    $("#list").append(li);
+
+                    $("#task").val("");
+                }
+            });
+
+            $("#list").on("click", ".delete", function() {
+                $(this).closest("li").remove();
+            });
+
+        });
+    </script>
+
+</body>
+</html>
